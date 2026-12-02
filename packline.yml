@@ -1,0 +1,15 @@
+version: 1
+pipelines:
+  - name: ci
+    branch_pattern: ".*"
+    caches:
+      m2: .m2
+    artifacts:
+      - target/*.jar
+    steps:
+      - name: build
+        image: eclipse-temurin:8
+        command: ./mvnw -B -Dmaven.repo.local=.m2 package
+        verify_command: ./mvnw -B -Dmaven.repo.local=.m2 -DskipTests compile
+        outputs:
+          - target/**
