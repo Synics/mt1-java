@@ -7,5 +7,5 @@ pipelines:
     artifacts:
       - target/*.jar
     steps:
-      - name: Test
+      - name: new-step
         command: echo hello
