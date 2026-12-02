@@ -9,3 +9,8 @@ pipelines:
     steps:
       - name: new-step
         command: echo hello
+  - name: tagit
+    tag_pattern: ^v.*
+    steps:
+      - name: read
+        command: echo hello
