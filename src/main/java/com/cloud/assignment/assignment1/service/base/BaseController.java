@@ -16,8 +16,8 @@ public class BaseController<Model, Entity, ID> {
     @CrossOrigin
     @PostMapping
     @ResponseBody
-    public ResponseEntity<Model> create(@RequestBody Model mdl) {
-        return new ResponseEntity<>(this.service.create(mdl), HttpStatus.OK);
+    public ResponseEntity<Model> create(@RequestBody Model md) {
+        return new ResponseEntity<>(this.service.create(md), HttpStatus.OK);
     }
 
     @CrossOrigin
