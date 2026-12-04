@@ -1,0 +1,18 @@
+version: 1
+pipelines:
+  - name: ci
+    branch_pattern: .*
+    caches:
+      m2: .m2
+    artifacts:
+      - target/*.jar
+    steps:
+      - name: new-step
+        command: echo hello
+  - name: tagit
+    tag_pattern: ^v.*
+    steps:
+      - name: read
+        command: echo hello
+      - name: new-step
+        command: echo hello
